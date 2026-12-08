@@ -58,6 +58,63 @@ helper processes). It asks politely first, and only forces it if the server does
 
 Containers that publish a port show up too, with their container name.
 
+## Local Databases
+
+Click the database icon on the left of the menu to see your local databases: Postgres, Redis, MySQL,
+MongoDB and others, whether they run in Docker, were installed with Homebrew, or you started them yourself
+(say, `redis-server` in Terminal). Stopped Docker and Homebrew ones are listed too, with a **Start** button;
+running ones show their memory, a **Stop** button and **Copy**, which copies an address like
+`postgres://localhost:5432` (never a password). Ones you started yourself say "Started by hand" and have
+**Stop** but no Start: start them again the way you did. Rulose only looks while this panel is open.
+
+Don't need it? The AI and Local Databases panels each have an on/off switch at the top (also in Settings). With **AI** off, Rulose stops
+checking your Claude and Codex limits completely; with **Local Databases** off, it never asks Docker or Homebrew.
+
+## Redis
+
+Click the Redis icon (stacked layers) to watch any Redis: on this Mac, in the cloud (Upstash, AWS…) or
+in production. Each one gets a card:
+
+- **Memory:** a bar against its limit, orange from 80% and red from 95%. Near the limit, Redis starts
+  dropping keys or refusing writes, which is usually why things slow down.
+- **Clients, hit rate** (how many reads found their key, over the last few minutes), and two small graphs:
+  commands per second and memory over the last 5 minutes.
+- **Keys**, how many expire, and **evicted** (orange when it goes up: Redis is dropping keys to make room).
+- **Rejected** connections (red when it goes up: Redis hit its client limit), uptime and version.
+- **Slow:** commands Redis logged as slow in the last 10 minutes, name and time only.
+
+The dot by the name is green, orange or red for the worst of these. If Rulose can't reach a Redis, the
+card keeps its last numbers in grey and says why, in plain words: for example "Nothing is answering on
+port 6379", "Wrong user or password", or, for AWS, that it probably only accepts connections from inside
+its network (connect your VPN or an SSH tunnel).
+
+**Adding one:** click **Add Redis…** and paste the `redis://` or `rediss://` link from your provider (a whole
+`redis-cli --tls -u …` line works too); it fills everything in. **Test** tries it once, **Save** keeps it.
+Redis on this Mac is listed under "On this Mac" with a **Connect** button. The password goes to your Mac's
+Keychain, nowhere else. **Check every** sets how often Rulose asks (2, 10 or 30 seconds; each check is one
+or two small commands), and only while this panel is open. Edit or remove a connection from its **…** menu.
+
+## Tools
+
+Click the wrench icon on the left of the menu for six small tools developers reach for every day, including
+a password generator (pick the length and characters; it's made on your Mac and never saved). They work
+right in the panel: pick one from the tabs at the top and start typing or pasting, the box is ready. Press Esc
+to leave the box, and Esc again to close the panel. For long JSON, click ⤢ to open the tool in the bigger
+**Rulose Tools** window, which also stays open while you copy from other apps.
+
+Close the menu while a panel (Tools, Redis, Local Databases or AI) is open and open it again within 5 minutes: you're back on
+that panel, with what you typed in Tools still there. After 5 minutes the menu starts on Home again.
+
+| Tool | What it does |
+|---|---|
+| JSON Formatter | Makes JSON readable (or squeezes it onto one line), and says where it's broken if it isn't valid. |
+| QR Code | Turns any text or link into a QR code you can copy or save as a picture. |
+| Base64 | Encodes text to Base64 and back, with accents and emoji. |
+| Regex Tester | Shows what a pattern matches as you type, with each group. |
+| UUID Generator | Makes up to 100 UUIDs, ULIDs or NanoIDs at once. |
+
+Everything runs on your Mac: nothing you paste goes online, and nothing is saved when Rulose quits.
+
 ### Orange or red server rows
 
 | What you see | What it means |
@@ -202,6 +259,21 @@ Your Mac then feels slow even though the CPU number looks normal.
 - Common causes: heavy work for a long time, blocked air vents, a soft surface like a bed or sofa,
   a hot room or direct sun.
 
+### Hot bag alert
+
+Sometimes a Mac doesn't really sleep when you close the lid: Docker, a dev server or something stuck keeps
+it busy in your bag, where it gets hot and drains the battery.
+
+- If your Mac stays **awake for 3 minutes with the lid closed** on battery (and no external screen),
+  Rulose puts it to sleep. Your apps and servers stay as they were.
+- Plugged in, Rulose only steps in if the Mac gets hot, so backups and updates that run with the lid
+  closed aren't interrupted.
+- When you open the lid, a notification tells you how long it was awake, if it got hot, how much battery
+  it used and which apps were busiest.
+- If you keep your Mac awake on purpose with an app like Amphetamine, Rulose leaves it alone unless it
+  gets hot or the battery is almost empty.
+- Turn it off in Settings → Alerts → **Hot bag alert**.
+
 ---
 
 ## Slowdown tips
@@ -233,6 +305,22 @@ you're not surprised by "limit reached" in the middle of your work.
   off in Settings → General → AI usage).
 - Rulose asks Claude Code or Codex on your Mac for these numbers, the same way their own `/usage` and
   `/status` commands do. It never sees your password or login, and it doesn't use up any of your limit.
+- On the menu itself you see one short line (`AI  Claude 4% · Codex 24%`). Click it, or the sparkle icon on
+  the left, to open the **AI panel** beside the menu with the full limits and **Burn**.
+
+### Burn: tokens and what they'd cost
+
+The AI panel also shows how many tokens Claude Code and Codex used today, in the last 7 days or 30 days,
+and **what those tokens would cost at API prices**, per tool and per model, with a small bar for each of
+the last 7 days.
+
+- **"At API prices"** means what you'd pay if you used the same tokens through Anthropic's or OpenAI's
+  API. On a Claude or ChatGPT plan you pay your plan price, not this; it shows how much you get out of it.
+- Tokens include cache reads and writes, which is why the numbers get big.
+- A model Rulose has no price for shows its tokens and "–" (and the total gets a "+").
+- Rulose reads the token counts Claude Code and Codex save on your Mac, only while the AI panel is open.
+  It never reads your conversations, and nothing leaves your Mac. The first time can take a few seconds
+  if you use them a lot.
 
 ---
 
