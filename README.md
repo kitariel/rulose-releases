@@ -18,7 +18,7 @@ brew install --cask rulose
 
 macOS 14 or later, Apple Silicon and Intel. Signed with a Developer ID and notarized by Apple. Rulose updates itself.
 
-Every feature is free for 3 days. After that, [Rulose Pro](https://rulose.app/#pricing) is a one-time purchase.
+Every feature is free for 14 days. After that, [Rulose Pro](https://rulose.app/#pricing) is a one-time purchase.
 
 ## Help
 
