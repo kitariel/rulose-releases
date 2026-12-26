@@ -14,7 +14,8 @@ Everywhere in Rulose, colour means the same thing:
 
 | Colour | Meaning |
 |---|---|
-| Green (or the theme's normal colour) | Fine. Nothing to do. |
+| Grey or white | Fine. Nothing to do. |
+| Lavender | Your dev servers, network traffic and AI limits. Not a warning. |
 | **Orange** | Worth a look. Something is busy or getting full, but your Mac is coping. |
 | **Red** | A real problem. Your Mac is likely slow, or about to run out of something. |
 
@@ -22,10 +23,42 @@ The menu bar icon turns orange or red too, so you can tell at a glance without o
 
 ---
 
+## Grid or list
+
+Home can show your Mac's numbers as a **grid** or a **list**. Switch with the two small icons at the top right.
+Rulose remembers your choice, and the window and the big widget use it too.
+
+---
+
+## Lock screen
+
+Leaving your Mac to finish something, or falling asleep while Claude works? Click the **lock** at the bottom of the menu,
+or press **⌃⌥L** from any app. The screen goes black and dim to save battery and shows a clock with your Mac's numbers, your
+running servers and your AI limits, updated once a minute. Your Mac stays awake, so everything keeps running. If you turned on agent alerts, it also shows when Claude or Codex finished.
+
+- **To come back,** click or press any key. macOS then asks for your password or Touch ID (you can turn that off in Settings → General).
+- **Brightness:** pick Lowest, Low, Half or Don't change in Settings → General. It goes back when you come back.
+- **On battery,** your Mac may sleep again once the battery reaches your warning level (15% unless you changed it).
+- **Closing the lid** still puts your Mac to sleep.
+- **Start by itself:** in Settings → General, pick how long after your last touch. Choose a shorter time than the one in
+  System Settings → Lock Screen for turning the display off, or macOS turns the screen off first and your Mac may sleep.
+
+---
+
+## Keyboard shortcuts
+
+- **⌃⌥R** opens Rulose from any app.
+- **⌃⌥L** starts the lock screen.
+
+They're shown in the menu, next to the name and the lock. To change one, click the one next to the name or go to Settings → General, click it and press the new keys. The small x turns it off.
+
+---
+
 ## Dev servers
 
-The top of the menu lists **local servers**: programs on your Mac that are waiting for connections,
+The **Servers** tab, right under Home, lists your **local servers**: programs on your Mac that are waiting for connections,
 usually the website or app you're building. Rulose finds them on its own; you don't set anything up.
+The number on its icon is how many are running. It turns orange or red when one of them has a problem.
 
 ### Port (`:3000`, `:5173`, `:8080`…)
 
@@ -33,7 +66,8 @@ A port is like a door number on your Mac. A server "listens" on one, and your br
 `http://localhost:3000`. Only one program can use a port at a time, which is why "port 3000 is
 already in use" errors happen: something else (often a server you forgot about) is still on it.
 
-Click a row to open it in your browser.
+Click a row to open it in your browser. The small icon says what it is: a terminal for apps, a cylinder for
+databases, a box for Docker containers. It turns orange or red when the server has a problem.
 
 ### The name and folder
 
@@ -96,7 +130,7 @@ or two small commands), and only while this panel is open. Edit or remove a conn
 
 ## Tools
 
-Click the wrench icon on the left of the menu for six small tools developers reach for every day, including
+Click the `{ }` icon on the left of the menu for six small tools developers reach for every day, including
 a password generator (pick the length and characters; it's made on your Mac and never saved). They work
 right in the panel: pick one from the tabs at the top and start typing or pasting, the box is ready. Press Esc
 to leave the box, and Esc again to close the panel. For long JSON, click ⤢ to open the tool in the bigger
@@ -128,7 +162,7 @@ Only red problems send a notification, and only once until they clear, so a busy
 ### Show hidden
 
 Your Mac runs many background programs that also listen on ports (AirPlay, Spotify, system
-services). Rulose hides them so the list stays about your work. Tick **Show hidden** to see them.
+services). Rulose hides them so the list stays about your work. Tick **Show hidden** at the end of the list to see them.
 
 ---
 
@@ -169,7 +203,7 @@ When memory runs out, macOS moves memory that hasn't been used recently onto the
 
 ### Apps using the most memory
 
-Open the Memory card to see which apps use the most, with all their helper processes added up.
+Open the Memory tab to see which apps use the most, with all their helper processes added up.
 "Google Chrome 58" means Chrome and its 58 helpers (each tab and extension is its own process).
 
 - **Virtual machines (Docker, etc.)**: memory set aside for Docker or another virtual machine. It's
@@ -219,11 +253,8 @@ The **CPU** (processor) is the part of your Mac that does the work. The percenta
 ### 8 cores and the bars per core
 
 A core is one worker inside the processor. Modern Macs have 8, 10 or more, so they can do several
-things at once. Open the CPU card to see one bar per core.
+things at once. Open the CPU tab to see one bar per core, and the busiest programs under them.
 
-- The bar's colours show who is using the core: **green** for your apps, **red** for macOS itself
-  (the "kernel": moving files, drivers, memory management). Lots of red usually means macOS is busy
-  with the disk or with swap.
 - Some cores are **efficiency** cores (slower, for light background work) and some are
   **performance** cores. It's normal for them to look uneven.
 
@@ -249,6 +280,19 @@ apps are often several processes (an app and its helpers). Names like "Renderer"
 to the app in front of them.
 
 ---
+
+## Temperature
+
+The hottest spot of your Mac's chip, in °C or °F (it follows System Settings). 40 to 60 °C is normal for everyday work, and up to
+about 100 °C is normal under heavy work: the chip protects itself. The row is hidden on Macs that don't share this number.
+
+## GPU
+
+How busy the graphics chip is, with a line for the last few minutes. High is normal for games, video and local AI models.
+
+## Network
+
+How fast your Mac is downloading right now, over Wi-Fi or cable, with a line for the last few minutes. Hover to see upload too.
 
 ## Heat
 
@@ -305,7 +349,7 @@ you're not surprised by "limit reached" in the middle of your work.
   off in Settings → General → AI usage).
 - Rulose asks Claude Code or Codex on your Mac for these numbers, the same way their own `/usage` and
   `/status` commands do. It never sees your password or login, and it doesn't use up any of your limit.
-- On the menu itself you see one short line (`AI  Claude 4% · Codex 24%`). Click it, or the sparkle icon on
+- On the menu itself you see one short line (`AI limits  Claude 4%  Codex 24%`). Click it, or the sparkle icon on
   the left, to open the **AI panel** beside the menu with the full limits and **Burn**.
 
 ### Burn: tokens and what they'd cost
@@ -323,6 +367,11 @@ the last 7 days.
   if you use them a lot.
 
 ---
+
+## The Rulose window
+
+The window button at the bottom of the menu opens Rulose as a normal window, with an icon in the Dock while it's open. It shows
+the same things as the menu; the icons on the left open Servers, CPU, Memory, AI, databases, Redis and Tools in place.
 
 ## The desktop widget
 
