@@ -72,8 +72,11 @@ databases, a box for Docker containers. It turns orange or red when the server h
 ### The name and folder
 
 Rulose shows the project the server belongs to, from the folder it was started in, so you see
-"my-shop" instead of just "node". Hover over a row to see the runtime (Node, Python, Ruby, Go…),
-what started it (VS Code, Terminal, Claude Code, Codex, Docker…) and the full folder.
+"my-shop" instead of just "node". Under it, a small line in the Servers tab shows the folder, the command
+and what started it: `~/code/my-shop · pnpm dev · VS Code`. A long folder is cut to its
+last two names. A stray says "terminal closed" there instead.
+Values of options like `--password` or `--token` show as `•••`. Hover over a row for the full command and the runtime
+(Node, Python, Ruby, Go…).
 
 ### Stop
 
